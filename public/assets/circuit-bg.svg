@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600" fill="none">
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#13A3F5" stroke-opacity="0.08" stroke-width="1"/>
+      <circle cx="0" cy="0" r="1.5" fill="#13A3F5" fill-opacity="0.2"/>
+    </pattern>
+  </defs>
+  <rect width="600" height="600" fill="url(#grid)"/>
+  <!-- Circuit Traces -->
+  <g stroke="#13A3F5" stroke-opacity="0.18" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M40 80 H 160 L 200 120 V 240 L 280 320 H 440"/>
+    <circle cx="440" cy="320" r="4" fill="#13A3F5" fill-opacity="0.3"/>
+    <circle cx="40" cy="80" r="4" fill="#13A3F5" fill-opacity="0.3"/>
+
+    <path d="M520 80 H 400 L 360 120 V 200 L 280 280 H 160"/>
+    <circle cx="160" cy="280" r="4" fill="#13A3F5" fill-opacity="0.3"/>
+    
+    <path d="M80 520 V 400 L 140 340 H 260 L 320 400 V 520"/>
+    <circle cx="80" cy="520" r="4" fill="#FF7A1A" fill-opacity="0.4"/>
+    <circle cx="320" cy="520" r="4" fill="#FF7A1A" fill-opacity="0.4"/>
+
+    <path d="M520 480 H 440 L 380 420 H 320"/>
+    <circle cx="520" cy="480" r="4" fill="#13A3F5" fill-opacity="0.3"/>
+  </g>
+</svg>

@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" aria-label="PT Teknologi Handal Nusantara Favicon">
+  <defs>
+    <linearGradient id="favBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#071220"/>
+      <stop offset="100%" stop-color="#0D2444"/>
+    </linearGradient>
+    <linearGradient id="favBorder" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00E5FF"/>
+      <stop offset="50%" stop-color="#0088FF"/>
+      <stop offset="100%" stop-color="#FF6B2B"/>
+    </linearGradient>
+    <linearGradient id="favCyan" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38E1FF"/>
+      <stop offset="100%" stop-color="#0099FF"/>
+    </linearGradient>
+    <linearGradient id="favOrange" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF7A2B"/>
+      <stop offset="100%" stop-color="#FF3800"/>
+    </linearGradient>
+    <filter id="favGlow">
+      <feGaussianBlur stdDeviation="1.5" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+  </defs>
+
+  <!-- Background Base dengan Radius Halus -->
+  <rect width="64" height="64" rx="14" fill="url(#favBg)"/>
+
+  <!-- Outer Hexagonal Tech Badge -->
+  <polygon points="32,6 56,18 56,46 32,58 8,46 8,18"
+           fill="#0B1C33"
+           stroke="url(#favBorder)"
+           stroke-width="2.5"
+           stroke-linejoin="round"/>
+
+  <!-- Inner Tech Facet -->
+  <polygon points="32,10 52,20 52,44 32,54 12,44 12,20"
+           fill="#06101E"
+           opacity="0.85"
+           stroke="rgba(0,229,255,0.3)"
+           stroke-width="1"/>
+
+  <!-- Stylized Monogram Core "THN" -->
+  <path d="M18 22 L46 22 M32 22 L32 44" stroke="url(#favCyan)" stroke-width="3.2" stroke-linecap="round"/>
+  
+  <!-- H Pillars -->
+  <line x1="22" y1="26" x2="22" y2="43" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round"/>
+  <line x1="42" y1="26" x2="42" y2="43" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round"/>
+  <line x1="22" y1="34" x2="42" y2="34" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+
+  <!-- Dynamic Speed Chevron -->
+  <path d="M25 41 L32 31 L39 41" stroke="url(#favOrange)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Center Pulse Dot -->
+  <circle cx="32" cy="32" r="3.5" fill="#FFFFFF" filter="url(#favGlow)"/>
+  <circle cx="32" cy="32" r="2" fill="#00E5FF"/>
+
+  <!-- Status Dots -->
+  <circle cx="18" cy="16" r="1.8" fill="#10B981"/>
+  <circle cx="46" cy="16" r="1.8" fill="#00E5FF"/>
+</svg>

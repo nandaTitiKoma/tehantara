@@ -1,0 +1,728 @@
+/* ==========================================================================
+   PT TEKNOLOGI HANDAL NUSANTARA - COMPREHENSIVE RESPONSIVE STYLESHEET
+   Dukungan Penuh: Desktop, Laptop, iPad/Tablet, Phablet, & Smartphone (320px - 1440px)
+   ========================================================================== */
+
+/* --- 0. GLOBAL OVERFLOW & BASE SANITIZATION --- */
+html, body {
+  overflow-x: hidden !important;
+  width: 100% !important;
+  max-width: 100vw !important;
+  position: relative;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box !important;
+}
+
+img, svg, video, iframe {
+  max-width: 100% !important;
+  height: auto;
+}
+
+/* ==========================================================================
+   1. LAPTOPS & LARGE TABLETS (max-width: 1200px)
+   ========================================================================== */
+@media (max-width: 1200px) {
+  :root {
+    --container-max: 1000px;
+  }
+
+  .nav-links {
+    gap: 14px;
+  }
+
+  .nav-link {
+    font-size: 0.88rem;
+    padding: 6px 8px;
+  }
+
+  .hero-headline {
+    font-size: clamp(2.2rem, 4.2vw, 2.85rem) !important;
+  }
+
+  .hero-visual img {
+    max-width: 440px;
+  }
+
+  .products-grid {
+    gap: 22px !important;
+  }
+}
+
+/* ==========================================================================
+   2. TABLETS & SMALL LAPTOPS (max-width: 1024px)
+   ========================================================================== */
+@media (max-width: 1024px) {
+  :root {
+    --header-height: 72px;
+  }
+
+  .section {
+    padding: 64px 0 !important;
+  }
+
+  /* Header & Navigation: Aktifkan Hamburger Menu di Tablet */
+  .site-header .header-cta {
+    display: none !important;
+  }
+
+  .menu-toggle {
+    display: flex !important;
+    z-index: 1010;
+  }
+
+  .nav-links {
+    position: fixed !important;
+    top: 0 !important;
+    right: -100% !important;
+    width: 80% !important;
+    max-width: 340px !important;
+    height: 100vh !important;
+    background: #FFFFFF !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    border-left: 1px solid #E2E8F0 !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    padding: 85px 28px 40px !important;
+    gap: 12px !important;
+    box-shadow: -12px 0 35px rgba(0, 0, 0, 0.6) !important;
+    transition: right 0.35s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    z-index: 1005 !important;
+    overflow-y: auto !important;
+    display: flex !important;
+  }
+
+  .nav-links.open {
+    right: 0 !important;
+  }
+
+  .nav-link {
+    font-size: 1.05rem !important;
+    font-weight: 600 !important;
+    color: rgba(255, 255, 255, 0.9) !important;
+    width: 100% !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+    padding: 10px 0 !important;
+    text-align: left !important;
+  }
+
+  .nav-link.active,
+  .nav-link:hover {
+    color: #00E5FF !important;
+    border-bottom-color: rgba(0, 229, 255, 0.4) !important;
+  }
+
+  .mobile-drawer-cta {
+    display: block !important;
+    width: 100% !important;
+    margin-top: 20px !important;
+  }
+
+  .mobile-drawer-cta .btn {
+    width: 100% !important;
+    text-align: center !important;
+    justify-content: center !important;
+  }
+
+  /* Hero Section Stacking */
+  .hero-section {
+    padding: 80px 0 120px !important;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr !important;
+    gap: 40px !important;
+    text-align: center !important;
+  }
+
+  .hero-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .hero-subhead {
+    max-width: 620px;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  .hero-actions {
+    justify-content: center !important;
+  }
+
+  .hero-visual {
+    display: flex;
+    justify-content: center;
+  }
+
+  .hero-visual img {
+    max-width: 440px !important;
+    width: 100% !important;
+  }
+
+  /* Stats Counter: 2x2 Grid */
+  .hero-stats-wrapper {
+    margin-top: -50px !important;
+  }
+
+  .hero-stats-card {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 20px !important;
+    padding: 26px 20px !important;
+  }
+
+  .stat-item:nth-child(2)::after {
+    display: none !important;
+  }
+
+  /* About Grid */
+  .about-grid {
+    grid-template-columns: 1fr !important;
+    gap: 40px !important;
+  }
+
+  .about-visual img {
+    max-width: 460px !important;
+    margin: 0 auto !important;
+    display: block !important;
+  }
+
+  /* Grids to 2 Columns */
+  .services-grid,
+  .products-grid,
+  .industries-grid,
+  .projects-grid,
+  .values-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 24px !important;
+  }
+
+  .advantages-wrapper {
+    grid-template-columns: 1fr !important;
+    gap: 36px !important;
+  }
+
+  .contact-grid {
+    grid-template-columns: 1fr !important;
+    gap: 36px !important;
+  }
+
+  .footer-top-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 36px !important;
+  }
+}
+
+/* ==========================================================================
+   3. TABLETS & LARGE SMARTPHONES (max-width: 768px)
+   ========================================================================== */
+@media (max-width: 768px) {
+  :root {
+    --header-height: 68px;
+  }
+
+  .section {
+    padding: 56px 0 !important;
+  }
+
+  .container {
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+  }
+
+  .brand-logo img {
+    height: 42px !important;
+    width: auto !important;
+    max-width: 200px !important;
+  }
+
+  /* Hero Section */
+  .hero-section {
+    padding: 50px 0 95px !important;
+  }
+
+  .hero-headline {
+    font-size: clamp(1.9rem, 5.5vw, 2.45rem) !important;
+    line-height: 1.25 !important;
+  }
+
+  .hero-subhead {
+    font-size: 0.98rem !important;
+    line-height: 1.55 !important;
+    margin-bottom: 24px !important;
+  }
+
+  /* Stats Card */
+  .hero-stats-wrapper {
+    margin-top: -35px !important;
+  }
+
+  .hero-stats-card {
+    grid-template-columns: repeat(2, 1fr) !important;
+    padding: 20px 14px !important;
+    gap: 16px !important;
+    border-radius: 16px !important;
+  }
+
+  .stat-number-wrap .stat-counter {
+    font-size: 1.95rem !important;
+  }
+
+  .stat-number-wrap .stat-suffix {
+    font-size: 1.5rem !important;
+  }
+
+  .stat-label {
+    font-size: 0.78rem !important;
+  }
+
+  /* Section Headers */
+  .section-badge {
+    font-size: 0.78rem !important;
+    padding: 5px 14px !important;
+    margin-bottom: 12px !important;
+  }
+
+  .section-title {
+    font-size: clamp(1.65rem, 5vw, 2rem) !important;
+    line-height: 1.3 !important;
+  }
+
+  .section-subtitle {
+    font-size: 0.92rem !important;
+    line-height: 1.55 !important;
+    margin-bottom: 32px !important;
+  }
+
+  /* About: Visi Misi Stacking */
+  .vision-mission-grid {
+    grid-template-columns: 1fr !important;
+    gap: 16px !important;
+  }
+
+  /* Product Catalog Controls: Responsive Search & Horizontal Swipe Tabs */
+  .product-catalog-controls {
+    margin-bottom: 30px !important;
+    gap: 16px !important;
+  }
+
+  .product-search-wrapper {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 12px !important;
+  }
+
+  .product-search-box {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .product-search-input {
+    padding: 12px 18px 12px 44px !important;
+    font-size: 0.9rem !important;
+  }
+
+  .product-counter-badge {
+    width: 100% !important;
+    justify-content: center !important;
+    padding: 10px 16px !important;
+    font-size: 0.85rem !important;
+  }
+
+  /* Native touch-swipeable category tabs */
+  .product-filter-tabs {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    padding-bottom: 8px !important;
+    gap: 8px !important;
+    scrollbar-width: thin;
+    width: 100% !important;
+  }
+
+  .product-filter-tabs::-webkit-scrollbar {
+    height: 4px;
+  }
+
+  .product-filter-tabs::-webkit-scrollbar-thumb {
+    background: rgba(0, 191, 255, 0.3);
+    border-radius: 4px;
+  }
+
+  .filter-tab-btn {
+    flex-shrink: 0 !important;
+    padding: 8px 16px !important;
+    font-size: 0.82rem !important;
+  }
+
+  /* Modal Detail Produk: Responsive Dimensions */
+  .product-modal-dialog {
+    width: 95% !important;
+    max-width: 95vw !important;
+    margin: 14px auto !important;
+    max-height: 92vh !important;
+    border-radius: 14px !important;
+  }
+
+  .product-modal-header {
+    padding: 16px 18px !important;
+  }
+
+  .product-modal-title {
+    font-size: 1.15rem !important;
+  }
+
+  .product-modal-body {
+    padding: 16px !important;
+    max-height: calc(92vh - 130px) !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+  }
+
+  .modal-panel-preview {
+    min-height: 320px !important;
+    padding: 12px 10px 14px !important;
+    margin-bottom: 18px !important;
+  }
+
+  .modal-slider-viewport {
+    height: 230px !important;
+    min-height: 230px !important;
+  }
+
+  .modal-panel-img {
+    height: 210px !important;
+    max-height: 210px !important;
+  }
+
+  .modal-slider-arrow {
+    width: 38px !important;
+    height: 38px !important;
+  }
+
+  .modal-slider-arrow.prev {
+    left: 8px !important;
+  }
+
+  .modal-slider-arrow.next {
+    right: 8px !important;
+  }
+
+  .modal-slider-counter {
+    top: 8px !important;
+    right: 8px !important;
+    font-size: 0.7rem !important;
+    padding: 3px 10px !important;
+  }
+
+  .modal-gallery-thumb {
+    width: 52px !important;
+    height: 42px !important;
+  }
+
+  .modal-specs-table th {
+    width: 44% !important;
+    font-size: 0.78rem !important;
+    padding: 8px !important;
+  }
+
+  .modal-specs-table td {
+    font-size: 0.78rem !important;
+    padding: 8px !important;
+  }
+
+  .product-modal-footer {
+    padding: 12px 18px !important;
+    flex-direction: column-reverse !important;
+    gap: 8px !important;
+  }
+
+  .product-modal-footer .btn {
+    width: 100% !important;
+    justify-content: center !important;
+  }
+
+  /* Testimonials */
+  .carousel-container {
+    padding: 0 !important;
+  }
+
+  .carousel-nav-btn {
+    display: none !important;
+  }
+
+  .testimonial-slide {
+    padding: 28px 18px !important;
+  }
+
+  .testimonial-quote {
+    font-size: 1.02rem !important;
+    line-height: 1.6 !important;
+    margin-bottom: 20px !important;
+  }
+
+  /* CTA Banner */
+  .cta-banner-wrapper {
+    padding: 38px 20px !important;
+    border-radius: 16px !important;
+  }
+
+  .cta-banner-title {
+    font-size: clamp(1.4rem, 5vw, 1.85rem) !important;
+    line-height: 1.3 !important;
+  }
+
+  .cta-banner-desc {
+    font-size: 0.92rem !important;
+    line-height: 1.55 !important;
+    margin-bottom: 24px !important;
+  }
+
+  /* Contact Cards & Form */
+  .contact-form-card,
+  .contact-info-card {
+    padding: 24px 18px !important;
+    border-radius: 16px !important;
+  }
+
+  .form-group-row {
+    grid-template-columns: 1fr !important;
+    gap: 14px !important;
+  }
+
+  /* Footer Bottom */
+  .footer-bottom {
+    flex-direction: column !important;
+    text-align: center !important;
+    gap: 12px !important;
+  }
+
+  .footer-bottom-links {
+    justify-content: center !important;
+    flex-wrap: wrap !important;
+    gap: 16px !important;
+  }
+
+  /* Floating WhatsApp & Back to Top */
+  .floating-whatsapp {
+    bottom: 18px !important;
+    right: 16px !important;
+    width: 52px !important;
+    height: 52px !important;
+  }
+
+  .back-to-top {
+    bottom: 78px !important;
+    right: 20px !important;
+    width: 40px !important;
+    height: 40px !important;
+  }
+}
+
+/* ==========================================================================
+   4. MOBILE LANDSCAPE & MEDIUM SMARTPHONES (max-width: 640px)
+   ========================================================================== */
+@media (max-width: 640px) {
+  /* Ubah semua card grid menjadi 1 kolom penuh agar lapang dan tidak sesak */
+  .services-grid,
+  .products-grid,
+  .industries-grid,
+  .projects-grid,
+  .values-grid {
+    grid-template-columns: 1fr !important;
+    gap: 20px !important;
+  }
+
+  .product-thumb {
+    height: 200px !important;
+    min-height: 200px !important;
+    max-height: 200px !important;
+  }
+
+  .cta-banner-actions {
+    flex-direction: column !important;
+    width: 100% !important;
+    gap: 12px !important;
+  }
+
+  .cta-banner-actions .btn {
+    width: 100% !important;
+    justify-content: center !important;
+    text-align: center !important;
+  }
+
+  .footer-top-grid {
+    grid-template-columns: 1fr !important;
+    gap: 30px !important;
+  }
+}
+
+/* ==========================================================================
+   5. MOBILE PORTRAIT (max-width: 480px)
+   ========================================================================== */
+@media (max-width: 480px) {
+  .brand-logo img {
+    height: 38px !important;
+    max-width: 175px !important;
+  }
+
+  .hero-headline {
+    font-size: clamp(1.7rem, 6.5vw, 2.1rem) !important;
+    line-height: 1.25 !important;
+  }
+
+  .hero-actions {
+    flex-direction: column !important;
+    width: 100% !important;
+    gap: 10px !important;
+  }
+
+  .hero-actions .btn {
+    width: 100% !important;
+    justify-content: center !important;
+  }
+
+  /* Product Action Buttons Stacking on Small Screens */
+  .product-actions-group {
+    grid-template-columns: 1fr !important;
+    gap: 8px !important;
+  }
+
+  .product-actions-group .btn-product-detail,
+  .product-actions-group .btn-product-quote {
+    width: 100% !important;
+    padding: 11px !important;
+    font-size: 0.85rem !important;
+  }
+
+  /* Contact Options */
+  .form-options {
+    flex-direction: column !important;
+    gap: 8px !important;
+  }
+
+  .radio-pill {
+    width: 100% !important;
+    justify-content: flex-start !important;
+  }
+
+  /* Modal on Small Phones */
+  .modal-slider-viewport {
+    height: 200px !important;
+    min-height: 200px !important;
+  }
+
+  .modal-panel-img {
+    height: 180px !important;
+    max-height: 180px !important;
+  }
+
+  .modal-gallery-thumb {
+    width: 46px !important;
+    height: 36px !important;
+  }
+
+  .modal-panel-badge {
+    font-size: 0.65rem !important;
+    padding: 4px 10px !important;
+  }
+}
+
+/* ==========================================================================
+   6. EXTRA SMALL SMARTPHONES (max-width: 360px)
+   ========================================================================== */
+@media (max-width: 360px) {
+  .container {
+    padding-left: 14px !important;
+    padding-right: 14px !important;
+  }
+
+  .brand-logo img {
+    height: 34px !important;
+    max-width: 155px !important;
+  }
+
+  .hero-stats-card {
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+    padding: 16px 12px !important;
+  }
+
+  .stat-item:not(:last-child)::after {
+    display: none !important;
+  }
+
+  .product-body {
+    padding: 18px 14px !important;
+  }
+
+  .product-title {
+    font-size: 1.05rem !important;
+  }
+
+  .btn {
+    padding: 10px 14px !important;
+    font-size: 0.82rem !important;
+  }
+}
+
+/* ==========================================================================
+   7. TOUCH DEVICES ACCESSIBILITY (@media (hover: none))
+   ========================================================================== */
+@media (hover: none) {
+  /* Hilangkan efek translateY desktop pada hover sentuh agar tidak flicker */
+  .service-card:hover,
+  .product-card:hover,
+  .value-card:hover,
+  .industry-card:hover,
+  .project-card:hover {
+    transform: none !important;
+  }
+
+  /* Hilangkan tooltip mengambang di layar sentuh */
+  .wa-tooltip {
+    display: none !important;
+  }
+}
+
+
+/* --- Additional Text Overflow & Modal Micro-optimizations --- */
+.contact-item-text p,
+.contact-item-text a,
+.footer-contact-item span,
+.footer-contact-item a,
+.product-title,
+.product-desc {
+  word-break: break-word;
+}
+
+@media (max-width: 480px) {
+  .modal-slider-hint {
+    display: none !important;
+  }
+
+  .modal-panel-preview {
+    min-height: 280px !important;
+    padding: 10px 8px 12px !important;
+  }
+
+  .modal-img-caption {
+    font-size: 0.74rem !important;
+    padding: 5px 12px !important;
+    max-width: 98% !important;
+  }
+
+  .modal-thumb-strip {
+    gap: 6px !important;
+    margin-top: 10px !important;
+  }
+
+  .modal-gallery-thumb {
+    width: 44px !important;
+    height: 34px !important;
+  }
+}
