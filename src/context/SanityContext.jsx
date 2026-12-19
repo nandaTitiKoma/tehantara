@@ -32,7 +32,17 @@ export const SanityProvider = ({ children }) => {
       "hero": *[_type == "hero"][0],
       "about": *[_type == "about"][0],
       "services": *[_type == "service"] | order(order asc),
-      "products": *[_type == "product"] | order(order asc),
+      "categories": *[_type == "productCategory"] | order(order asc, title asc){
+        _id,
+        title,
+        "key": slug.current,
+        order
+      },
+      "products": *[_type == "product"] | order(order asc){
+        ...,
+        "categoryKey": coalesce(productCategory->slug.current, categoryKey),
+        "category": coalesce(category, productCategory->title)
+      },
       "industries": *[_type == "industry"] | order(order asc),
       "partners": *[_type == "partner"] | order(order asc),
       "testimonials": *[_type == "testimonial"] | order(order asc),

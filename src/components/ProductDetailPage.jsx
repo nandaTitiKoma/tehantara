@@ -475,8 +475,11 @@ export const ProductDetailPage = ({
                       </svg>
                     </div>
                     <div>
-                      <h4>Garansi Resmi &amp; Keaslian Terjamin</h4>
-                      <p>Produk 100% original bersegel pabrikan dengan dukungan garansi resmi dan bantuan teknis integrasi.</p>
+                      <h4>{product.warrantyInfo?.title || 'Garansi Resmi & Keaslian Terjamin'}</h4>
+                      <p>
+                        {product.warrantyInfo?.description ||
+                          'Produk 100% original bersegel pabrikan dengan dukungan garansi resmi dan bantuan teknis integrasi.'}
+                      </p>
                     </div>
                   </div>
                   <div className="pdp-guarantee-item">
@@ -489,8 +492,11 @@ export const ProductDetailPage = ({
                       </svg>
                     </div>
                     <div>
-                      <h4>Pengiriman Aman Seluruh Indonesia</h4>
-                      <p>Packing kayu / anti-statis standar komponen elektronik industri, siap kirim reguler maupun ekspres B2B.</p>
+                      <h4>{product.shippingInfo?.title || 'Pengiriman Aman Seluruh Indonesia'}</h4>
+                      <p>
+                        {product.shippingInfo?.description ||
+                          'Packing kayu / anti-statis standar komponen elektronik industri, siap kirim reguler maupun ekspres B2B.'}
+                      </p>
                     </div>
                   </div>
                 </div>

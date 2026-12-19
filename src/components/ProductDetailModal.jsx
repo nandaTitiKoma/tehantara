@@ -11,13 +11,17 @@ export const ProductDetailModal = ({ product, company, onClose }) => {
   // Gallery items for the product
   const gallery = React.useMemo(() => {
     if (!product) return [];
-    if (product.gallery && product.gallery.length > 0) {
-      return product.gallery.map((g, idx) => ({
-        src: urlFor(g).url(),
-        title: g.title || `Foto ${idx + 1} — ${product.name}`,
-        alt: g.alt || product.name,
-      }));
-    }
+    const items = Array.isArray(product.gallery)
+      ? product.gallery
+          .map((g, idx) => ({
+            src: urlFor(g).url(),
+            title: g?.title || `Foto ${idx + 1} — ${product.name}`,
+            alt: g?.alt || product.name,
+          }))
+          .filter((item) => item.src)
+      : [];
+    if (items.length > 0) return items;
+
     const mainImg = product.panelImage ? urlFor(product.panelImage).url() : '';
     if (mainImg) {
       return [

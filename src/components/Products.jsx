@@ -2,8 +2,7 @@ import React, { useState, useMemo, useEffect } from 'react';
 import { useSanity } from '../context/SanityContext';
 import { ProductCard } from './ProductCard';
 
-const categories = [
-  { key: 'all', label: 'Semua Produk' },
+const DEFAULT_CATEGORIES = [
   { key: 'hmi-plc', label: 'HMI & PLC' },
   { key: 'instrumen', label: 'Instrumen' },
   { key: 'komponen', label: 'Pneumatik & Komponen' },
@@ -19,6 +18,16 @@ export const Products = ({
 }) => {
   const { data } = useSanity();
   const products = data?.products || [];
+  const sanityCategories = data?.categories || [];
+  const categories = useMemo(() => {
+    const list =
+      sanityCategories.length > 0
+        ? sanityCategories
+            .filter((c) => c?.key && c?.title)
+            .map((c) => ({ key: c.key, label: c.title }))
+        : DEFAULT_CATEGORIES;
+    return [{ key: 'all', label: 'Semua Produk' }, ...list];
+  }, [sanityCategories]);
   const header = data?.sectionHeaders?.find((s) => s.sectionId === 'products');
 
   const badge = header?.badge || 'Katalog Komponen';

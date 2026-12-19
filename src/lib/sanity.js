@@ -1,5 +1,5 @@
 import { createClient } from '@sanity/client'
-import imageUrlBuilder from '@sanity/image-url'
+import { createImageUrlBuilder } from '@sanity/image-url'
 
 export const client = createClient({
   projectId: import.meta.env.VITE_SANITY_PROJECT_ID || '4bxnnjz8',
@@ -8,16 +8,27 @@ export const client = createClient({
   apiVersion: '2026-03-01',
 })
 
-const builder = imageUrlBuilder(client)
+const builder = createImageUrlBuilder(client)
+
+const emptyImage = {
+  url: () => '',
+  width: () => emptyImage,
+  height: () => emptyImage,
+  fit: () => emptyImage,
+}
 
 export function urlFor(source) {
-  if (!source) {
-    return {
-      url: () => '',
-      width: () => ({ url: () => '' }),
-      height: () => ({ url: () => '' }),
-      fit: () => ({ url: () => '' }),
-    }
+  const hasAsset =
+    typeof source === 'string' ||
+    Boolean(
+      source?.asset?._ref ||
+        source?.asset?._id ||
+        source?.asset?.url ||
+        source?._ref ||
+        source?._id
+    )
+  if (!hasAsset) {
+    return emptyImage
   }
   return builder.image(source)
 }
